@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cfjcqa066eh33"]
+
+[ext_resource type="Script" uid="uid://bkppks0y6tbsj" path="res://Scripts/key.gd" id="1_key"]
+[ext_resource type="Texture2D" uid="uid://84uu3sdmpm03" path="res://Assets/Art/key.png" id="2_key"]
+[ext_resource type="AudioStream" uid="uid://cwaq4q0acr01m" path="res://Assets/Music/freesound_community-ding-36029.mp3" id="3_brn0f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_key"]
+radius = 12.0
+
+[node name="Key" type="Area2D" unique_id=1343819171]
+script = ExtResource("1_key")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=874592794]
+position = Vector2(2, 0)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("2_key")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=403927446]
+shape = SubResource("CircleShape2D_key")
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=1853972438]
+stream = ExtResource("3_brn0f")
+pitch_scale = 3.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

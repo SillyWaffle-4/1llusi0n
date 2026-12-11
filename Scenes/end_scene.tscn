@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bm0hcuqmw7cxr"]
+
+[ext_resource type="Script" uid="uid://dei0b0v8fkavt" path="res://Scripts/end_scene.gd" id="1_end"]
+
+[sub_resource type="Gradient" id="Gradient_confetti"]
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(1, 0.2, 0.4, 1, 1, 0.8, 0.2, 1, 0.2, 1, 0.8, 1, 0.25, 0.8, 1, 1, 0.8, 0.35, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture_confetti"]
+gradient = SubResource("Gradient_confetti")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_confetti"]
+emission_shape = 3
+emission_box_extents = Vector3(576, 12, 1)
+direction = Vector3(0, 1, 0)
+spread = 22.0
+initial_velocity_min = 130.0
+initial_velocity_max = 290.0
+angular_velocity_min = -240.0
+angular_velocity_max = 240.0
+gravity = Vector3(0, 90, 0)
+scale_min = 0.7
+scale_max = 1.5
+color_ramp = SubResource("GradientTexture_confetti")
+
+[node name="EndScene" type="Control" unique_id=1438752964]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_end")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1593727492]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.035, 0.11, 1)
+
+[node name="Confetti" type="GPUParticles2D" parent="." unique_id=1355695756]
+position = Vector2(576, -10)
+amount = 180
+lifetime = 5.0
+visibility_rect = Rect2(-600, -50, 1200, 760)
+process_material = SubResource("ParticleProcessMaterial_confetti")
+
+[node name="Title" type="Label" parent="." unique_id=1711846906]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 130.0
+offset_right = 500.0
+offset_bottom = 225.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.39, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "THE END..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="." unique_id=745449459]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 235.0
+offset_right = 500.0
+offset_bottom = 295.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "Or is it...?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="." unique_id=1386415006]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 440.0
+offset_right = 752.0
+offset_bottom = 520.0
+theme_override_font_sizes/font_size = 30
+text = "TO CREDITS"
+
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

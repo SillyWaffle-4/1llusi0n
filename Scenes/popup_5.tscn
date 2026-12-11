@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://7hfojljv8vfd"]
+
+[ext_resource type="Texture2D" uid="uid://bux8tr21v7pbs" path="res://Assets/Art/Popups/popup_4.png" id="1_g8ghr"]
+[ext_resource type="Script" uid="uid://b2vch27y8jyly" path="res://Scripts/popup_1.gd" id="2_4h35b"]
+
+[node name="Popup5" type="TextureRect" unique_id=1808942508]
+mouse_filter = 2
+offset_left = -90.99994
+offset_top = -236.99997
+offset_right = 309.00006
+offset_bottom = 163.00003
+scale = Vector2(1.3834767, 1.3834767)
+texture = ExtResource("1_g8ghr")
+script = ExtResource("2_4h35b")
+
+[node name="Button" type="Button" parent="." unique_id=1685695836]
+layout_mode = 0
+offset_left = 316.59363
+offset_top = 171.30753
+offset_right = 366.59363
+offset_bottom = 221.30754
+scale = Vector2(0.61835545, 0.67283577)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

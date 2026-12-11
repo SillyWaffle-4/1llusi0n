@@ -1,0 +1,125 @@
+[gd_scene format=4 uid="uid://n38b6due8ayq"]
+
+[ext_resource type="PackedScene" uid="uid://bpndb4ap00x0i" path="res://Scenes/player.tscn" id="1_vwg62"]
+[ext_resource type="PackedScene" uid="uid://bktmu6s0xapcv" path="res://Scenes/canvas_layer.tscn" id="2_qf6rc"]
+[ext_resource type="Script" uid="uid://dbtxjyuq7es6b" path="res://Scripts/killzone.gd" id="3_53xsp"]
+[ext_resource type="Texture2D" uid="uid://je2wwldpl3xm" path="res://Assets/Art/tile_game_jam.png" id="4_5e78q"]
+[ext_resource type="Texture2D" uid="uid://d3x66xrlrjc2e" path="res://Assets/Art/level3.png" id="5_53xsp"]
+[ext_resource type="PackedScene" uid="uid://c42r2qiord3sw" path="res://Scenes/flag.tscn" id="5_l4wr6"]
+[ext_resource type="Shader" uid="uid://d2mde825mpoj1" path="res://Assets/Shaders/inversion.gdshader" id="7_5e78q"]
+[ext_resource type="PackedScene" uid="uid://b61uwchtgudqp" path="res://Scenes/music_handler.tscn" id="10_5rvg2"]
+[ext_resource type="PackedScene" uid="uid://bv0huewjo64ee" path="res://Scenes/dialogue_trigger.tscn" id="dialogue_trigger"]
+[ext_resource type="PackedScene" uid="uid://cqu3vrk80mw2r" path="res://Scenes/dialogue_system.tscn" id="dialogue_ui"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qxrlw"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wowpa"]
+texture = ExtResource("4_5e78q")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_i6g32"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 3
+physics_layer_0/collision_mask = 3
+sources/0 = SubResource("TileSetAtlasSource_wowpa")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4wr6"]
+shader = ExtResource("7_5e78q")
+shader_parameter/blur_amount = 2.0
+
+[sub_resource type="Gradient" id="Gradient_6444e"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0.44705883)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vwg62"]
+gradient = SubResource("Gradient_6444e")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Level_3" type="Node2D" unique_id=644372576]
+
+[node name="CanvasLayer" parent="." unique_id=1584178029 instance=ExtResource("2_qf6rc")]
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=1595430907]
+layer = 2
+
+[node name="DialogueSystem" parent="DialogueLayer" unique_id=344286109 instance=ExtResource("dialogue_ui")]
+
+[node name="WorldBoundary" type="Area2D" parent="." unique_id=262273947]
+script = ExtResource("3_53xsp")
+
+[node name="Timer" type="Timer" parent="WorldBoundary" unique_id=1120521250]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundary" unique_id=1107939649]
+position = Vector2(0, 665)
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=757068888]
+scale = Vector2(0.25, 0.25)
+tile_map_data = PackedByteArray("AAACACUAAAAAAAAAAAADACUAAAAAAAAAAAAEACUAAAAAAAAAAAAFACUAAAAAAAAAAAAGACUAAAAAAAAAAAAHACUAAAAAAAAAAAABACUAAAAAAAAAAAA9ABoAAAAAAAAAAAA+ABoAAAAAAAAAAAA/ABoAAAAAAAAAAABAABoAAAAAAAAAAABBABoAAAAAAAAAAABCABoAAAAAAAAAAAAMACEAAAAAAAAAAAAMACAAAAAAAAAAAAAMAB8AAAAAAAAAAAAMAB4AAAAAAAAAAAAMAB0AAAAAAAAAAAAMABwAAAAAAAAAAAAMABsAAAAAAAAAAAAMABoAAAAAAAAAAAAMABkAAAAAAAAAAAAMABgAAAAAAAAAAAAMABcAAAAAAAAAAAAMABYAAAAAAAAAAAAMABUAAAAAAAAAAAAMABQAAAAAAAAAAAAMABMAAAAAAAAAAAAMABIAAAAAAAAAAAAMACIAAAAAAAAAAAAHACAAAAAAAAAAAAAHAB8AAAAAAAAAAAAHAB4AAAAAAAAAAAAHAB0AAAAAAAAAAAAHABwAAAAAAAAAAAAHABsAAAAAAAAAAAAHABoAAAAAAAAAAAAHABcAAAAAAAAAAAAHABYAAAAAAAAAAAAHABUAAAAAAAAAAAAHABgAAAAAAAAAAAAHABkAAAAAAAAAAAAHABQAAAAAAAAAAAAHABMAAAAAAAAAAAAHABIAAAAAAAAAAAAHABEAAAAAAAAAAAAHABAAAAAAAAAAAAAHAA8AAAAAAAAAAAAHAA4AAAAAAAAAAAAHAA0AAAAAAAAAAAAHAAwAAAAAAAAAAAAIAAwAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAwAAAAAAAAAAAALAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAANAAwAAAAAAAAAAAAOAAwAAAAAAAAAAAAPAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAAVAA8AAAAAAAAAAAAVAA4AAAAAAAAAAAAVAA0AAAAAAAAAAAAVAAwAAAAAAAAAAAAVAAsAAAAAAAAAAAAVAAoAAAAAAAAAAAAVAAkAAAAAAAAAAAANABIAAAAAAAAAAAAOABIAAAAAAAAAAAAPABIAAAAAAAAAAAAQABIAAAAAAAAAAAAVABAAAAAAAAAAAAAWAAkAAAAAAAAAAAAXAAkAAAAAAAAAAAAYAAkAAAAAAAAAAAAZAAkAAAAAAAAAAAAhAA0AAAAAAAAAAAAiAA0AAAAAAAAAAAAjAA0AAAAAAAAAAAAkAA0AAAAAAAAAAAAlAA0AAAAAAAAAAAAmAA0AAAAAAAAAAAAnAA0AAAAAAAAAAAAoAA0AAAAAAAAAAAApAA0AAAAAAAAAAAAqAA0AAAAAAAAAAAAvAAkAAAAAAAAAAAAvAAoAAAAAAAAAAAAvAAsAAAAAAAAAAAAvAAwAAAAAAAAAAAAvAA0AAAAAAAAAAAAvAA4AAAAAAAAAAAAvAA8AAAAAAAAAAAAvABUAAAAAAAAAAAAwABUAAAAAAAAAAAAxABUAAAAAAAAAAAAyABUAAAAAAAAAAAAzABUAAAAAAAAAAAA0ABUAAAAAAAAAAAA0ABEAAAAAAAAAAAA0ABAAAAAAAAAAAAA0AA8AAAAAAAAAAAA0AA4AAAAAAAAAAAA0ABIAAAAAAAAAAAA0ABMAAAAAAAAAAAA0ABQAAAAAAAAAAAAwAAkAAAAAAAAAAAAxAAkAAAAAAAAAAAAyAAkAAAAAAAAAAAAzAAkAAAAAAAAAAAA0AAkAAAAAAAAAAAA1AAkAAAAAAAAAAAA2AAkAAAAAAAAAAAA3AAkAAAAAAAAAAAA4AAkAAAAAAAAAAAA1AA4AAAAAAAAAAAA2AA4AAAAAAAAAAAAvAAgAAAAAAAAAAAAvAAcAAAAAAAAAAAAvAAYAAAAAAAAAAAAvAAUAAAAAAAAAAAAvAAQAAAAAAAAAAAAvAAMAAAAAAAAAAAAvAAIAAAAAAAAAAAAvAAEAAAAAAAAAAAAvAAAAAAAAAAAAAAAvABAAAAAAAAAAAAAuABUAAAAAAAAAAAA5ABEAAAAAAAAAAAA6ABEAAAAAAAAAAAA7ABEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_i6g32")
+
+[node name="LevelDesign" type="Sprite2D" parent="." unique_id=732990431]
+position = Vector2(576, 324.00003)
+scale = Vector2(0.56249994, 0.5625)
+texture = ExtResource("5_53xsp")
+
+[node name="Flag" parent="." unique_id=1362606767 instance=ExtResource("5_l4wr6")]
+position = Vector2(997, 382)
+scale = Vector2(2, 2)
+
+[node name="LabelOrbs" type="Node2D" parent="." unique_id=1528215338]
+
+[node name="BroadcastZone1" parent="LabelOrbs" unique_id=376775046 instance=ExtResource("dialogue_trigger")]
+position = Vector2(211, 155)
+message = "We are testing you - to see what makes you so special! To replicate your genetics!"
+
+[node name="Label2" type="Label" parent="LabelOrbs" unique_id=320216709]
+offset_left = 302.0
+offset_top = 161.0
+offset_right = 645.0
+offset_bottom = 194.0
+rotation = 0.26118016
+theme_override_constants/outline_size = 10
+text = "<--"
+
+[node name="Label4" type="Label" parent="LabelOrbs" unique_id=742158741]
+offset_left = 293.0
+offset_top = 245.0
+offset_right = 636.0
+offset_bottom = 278.0
+rotation = -0.2943129
+theme_override_constants/outline_size = 10
+text = "-->"
+
+[node name="BroadcastZone2" parent="LabelOrbs" unique_id=1081451738 instance=ExtResource("dialogue_trigger")]
+position = Vector2(864, 229)
+message = "Please help us...
+By the way, you're handling it pretty well!"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1777263071]
+texture_filter = 4
+material = SubResource("ShaderMaterial_l4wr6")
+offset_right = 1147.0
+offset_bottom = 649.0
+scale = Vector2(1.0094658, 1.0094658)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1540603846]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_vwg62")
+
+[node name="Player" parent="." unique_id=2102634538 instance=ExtResource("1_vwg62")]
+position = Vector2(43, 555)
+
+[node name="MusicHandler" parent="." unique_id=589883341 instance=ExtResource("10_5rvg2")]
+position = Vector2(380, 244)
+
+[connection signal="body_entered" from="WorldBoundary" to="WorldBoundary" method="_on_body_entered"]
+[connection signal="timeout" from="WorldBoundary/Timer" to="WorldBoundary" method="_on_timer_timeout"]

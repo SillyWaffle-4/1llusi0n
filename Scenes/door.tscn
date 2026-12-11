@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b2nrelntwwcmq"]
+
+[ext_resource type="Script" uid="uid://d4m7g8cailmv2" path="res://Scripts/door.gd" id="1_door"]
+[ext_resource type="Texture2D" uid="uid://d02vly6d8x5hs" path="res://Assets/Art/door_1.png" id="2_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(46, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_unlock"]
+size = Vector2(108, 132)
+
+[node name="Door" type="Node2D" unique_id=947921167]
+script = ExtResource("1_door")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1169433423]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_door")
+
+[node name="SolidBody" type="StaticBody2D" parent="." unique_id=341530038]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SolidBody" unique_id=1201707725]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="UnlockArea" type="Area2D" parent="." unique_id=302527291]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnlockArea" unique_id=1951612134]
+shape = SubResource("RectangleShape2D_unlock")
+
+[connection signal="body_entered" from="UnlockArea" to="." method="_on_unlock_area_body_entered"]

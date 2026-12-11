@@ -1,0 +1,114 @@
+[gd_scene format=4 uid="uid://cxwiukxjpu5vc"]
+
+[ext_resource type="PackedScene" uid="uid://bpndb4ap00x0i" path="res://Scenes/player.tscn" id="1_6444e"]
+[ext_resource type="PackedScene" uid="uid://bktmu6s0xapcv" path="res://Scenes/canvas_layer.tscn" id="2_evi0p"]
+[ext_resource type="Script" uid="uid://dbtxjyuq7es6b" path="res://Scripts/killzone.gd" id="3_lsmp6"]
+[ext_resource type="Texture2D" uid="uid://c8ogqgofoxqw2" path="res://Assets/Art/level1.png" id="4_evi0p"]
+[ext_resource type="Texture2D" uid="uid://je2wwldpl3xm" path="res://Assets/Art/tile_game_jam.png" id="4_xrdnt"]
+[ext_resource type="PackedScene" uid="uid://c42r2qiord3sw" path="res://Scenes/flag.tscn" id="5_wrinw"]
+[ext_resource type="PackedScene" uid="uid://b61uwchtgudqp" path="res://Scenes/music_handler.tscn" id="9_wrinw"]
+[ext_resource type="PackedScene" uid="uid://bv0huewjo64ee" path="res://Scenes/dialogue_trigger.tscn" id="dialogue_trigger"]
+[ext_resource type="PackedScene" uid="uid://cqu3vrk80mw2r" path="res://Scenes/dialogue_system.tscn" id="dialogue_ui"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qxrlw"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wowpa"]
+texture = ExtResource("4_xrdnt")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_i6g32"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 3
+physics_layer_0/collision_mask = 3
+sources/0 = SubResource("TileSetAtlasSource_wowpa")
+
+[sub_resource type="Gradient" id="Gradient_6444e"]
+colors = PackedColorArray(0, 0, 0, 0.15294118, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_evi0p"]
+gradient = SubResource("Gradient_6444e")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Level_1" type="Node2D" unique_id=644372576]
+
+[node name="CanvasLayer" parent="." unique_id=1584178029 instance=ExtResource("2_evi0p")]
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=187480004]
+layer = 2
+
+[node name="DialogueSystem" parent="DialogueLayer" unique_id=1681474247 instance=ExtResource("dialogue_ui")]
+
+[node name="WorldBoundary" type="Area2D" parent="." unique_id=262273947]
+script = ExtResource("3_lsmp6")
+
+[node name="Timer" type="Timer" parent="WorldBoundary" unique_id=1120521250]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundary" unique_id=1107939649]
+position = Vector2(0, 665)
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=757068888]
+scale = Vector2(0.25, 0.25)
+tile_map_data = PackedByteArray("AAACACUAAAAAAAAAAAADACUAAAAAAAAAAAAEACUAAAAAAAAAAAAFACUAAAAAAAAAAAAGACUAAAAAAAAAAAAHACUAAAAAAAAAAAAIACUAAAAAAAAAAAAJACUAAAAAAAAAAAAKACUAAAAAAAAAAAALACUAAAAAAAAAAAABACUAAAAAAAAAAAARACMAAAAAAAAAAAASACMAAAAAAAAAAAATACMAAAAAAAAAAAAUACMAAAAAAAAAAAAaACYAAAAAAAAAAAAbACYAAAAAAAAAAAAcACYAAAAAAAAAAAAdACYAAAAAAAAAAAAeACYAAAAAAAAAAAAfACYAAAAAAAAAAAAgACYAAAAAAAAAAAAhACYAAAAAAAAAAAAkACIAAAAAAAAAAAAlACIAAAAAAAAAAAAmACIAAAAAAAAAAAApABkAAAAAAAAAAAApABoAAAAAAAAAAAApABsAAAAAAAAAAAApABwAAAAAAAAAAAApAB0AAAAAAAAAAAApAB4AAAAAAAAAAAAgABsAAAAAAAAAAAAhABsAAAAAAAAAAAAiABsAAAAAAAAAAAAjABsAAAAAAAAAAAAkABsAAAAAAAAAAAAqABkAAAAAAAAAAAArABkAAAAAAAAAAAAsABkAAAAAAAAAAAAwABUAAAAAAAAAAAAxABUAAAAAAAAAAAAyABUAAAAAAAAAAAAzABUAAAAAAAAAAAA0ABUAAAAAAAAAAAA1ABUAAAAAAAAAAAA1ABYAAAAAAAAAAAA1ABcAAAAAAAAAAAA1ABgAAAAAAAAAAAA1ABkAAAAAAAAAAAA1ABoAAAAAAAAAAAA1ABsAAAAAAAAAAAA1ABwAAAAAAAAAAAA1AB0AAAAAAAAAAAA4ABIAAAAAAAAAAAA4ABMAAAAAAAAAAAA4ABQAAAAAAAAAAAA4ABUAAAAAAAAAAAA4ABYAAAAAAAAAAAA4ABcAAAAAAAAAAAA4ABgAAAAAAAAAAAA4ABkAAAAAAAAAAAA4ABoAAAAAAAAAAAA4ABsAAAAAAAAAAAA4ABEAAAAAAAAAAAA4ABAAAAAAAAAAAAA4AA8AAAAAAAAAAAA4AA4AAAAAAAAAAAA4AA0AAAAAAAAAAAA4AAwAAAAAAAAAAAA1AB4AAAAAAAAAAAA4ACEAAAAAAAAAAAA5ACEAAAAAAAAAAAA6ACEAAAAAAAAAAAA7ACEAAAAAAAAAAAA8ACEAAAAAAAAAAAA9ABoAAAAAAAAAAAA+ABoAAAAAAAAAAAA/ABoAAAAAAAAAAABAABoAAAAAAAAAAABBABoAAAAAAAAAAABCABoAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_i6g32")
+
+[node name="LevelDesign" type="Sprite2D" parent="." unique_id=711371916]
+position = Vector2(576, 324.00003)
+scale = Vector2(0.56249994, 0.5625)
+texture = ExtResource("4_evi0p")
+
+[node name="Flag" parent="." unique_id=1362606767 instance=ExtResource("5_wrinw")]
+position = Vector2(997, 382)
+scale = Vector2(2, 2)
+
+[node name="LabelOrbs" type="Node2D" parent="." unique_id=2045251327]
+
+[node name="BroadcastZone1" parent="LabelOrbs" unique_id=1633184509 instance=ExtResource("dialogue_trigger")]
+position = Vector2(43, 555)
+message = "Hi Subject 11,
+Finally you woke up. You are humanity's last hope."
+
+[node name="BroadcastZone2" parent="LabelOrbs" unique_id=1686560617 instance=ExtResource("dialogue_trigger")]
+position = Vector2(670.5, 490.5)
+message = "Walljump! Press ^ & > 
+When you are next to the wall!"
+
+[node name="Label4" type="Label" parent="LabelOrbs" unique_id=900044454]
+offset_left = 947.0
+offset_top = 382.0
+offset_right = 1290.0
+offset_bottom = 427.0
+rotation = 0.26118016
+theme_override_constants/outline_size = 10
+text = "-->"
+
+[node name="Label5" type="Label" parent="LabelOrbs" unique_id=1697046714]
+offset_left = 925.99994
+offset_top = 467.00006
+offset_right = 1268.9999
+offset_bottom = 512.00006
+rotation = -2.1525176
+theme_override_constants/outline_size = 10
+text = "-->"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=544402346]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_evi0p")
+
+[node name="Player" parent="." unique_id=2102634538 instance=ExtResource("1_6444e")]
+position = Vector2(43, 555)
+
+[node name="MusicHandler" parent="." unique_id=589883341 instance=ExtResource("9_wrinw")]
+position = Vector2(-15, 733)
+
+[connection signal="body_entered" from="WorldBoundary" to="WorldBoundary" method="_on_body_entered"]
+[connection signal="timeout" from="WorldBoundary/Timer" to="WorldBoundary" method="_on_timer_timeout"]

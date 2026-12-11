@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b61uwchtgudqp"]
+
+[ext_resource type="AudioStream" uid="uid://bum1vsnyefau6" path="res://Assets/Music/Adventure%20Meme.mp3" id="1_gldbs"]
+[ext_resource type="AudioStream" uid="uid://c2px7oipld0dn" path="res://Assets/Music/glitch.mp3" id="2_h7dr4"]
+[ext_resource type="Script" uid="uid://da16nr0m6bugx" path="res://Scripts/glitch.gd" id="3_546l6"]
+
+[node name="MusicHandler" type="Node2D" unique_id=589883341]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2035331821]
+stream = ExtResource("1_gldbs")
+autoplay = true
+
+[node name="Glitch" type="AudioStreamPlayer" parent="." unique_id=1735419751]
+stream = ExtResource("2_h7dr4")
+script = ExtResource("3_546l6")

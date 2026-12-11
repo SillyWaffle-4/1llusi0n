@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bqmnu7ln78fx4"]
+
+[node name="Lore1" type="Control" unique_id=276460144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=278543866]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.91674125, 0.82919294, 0.7703803, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1417912265]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255.25
+offset_top = -316.0
+offset_right = 255.25
+offset_bottom = 316.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 24
+text = "Subject 11,
+
+	Hello. Since you don't remember anything, we can help you remember. Back in year 2111, you volunteered to be a test subject on a human perserving lab. Out of the 200 that volunteered, you were one of the 100 that survived. You are our 11th subject that we've tested, hence your name, Subject 11. You are the first one... you're - you're the FIRST. Now, it's 3011, and our attention spans are currently abysmal. We are a group of scientists researching on how to help society. Your preservance has had... say... side effects. They didn't do it well in 2111, didn't they. You are the first one. You will someday know... how important you are...
+
+												-Team SASR"
+
+[node name="Button" type="Button" parent="." unique_id=1305194985]
+layout_mode = 0
+offset_left = 957.0
+offset_top = 573.0
+offset_right = 1106.0
+offset_bottom = 622.0
+theme_override_font_sizes/font_size = 32
+text = "Continue"

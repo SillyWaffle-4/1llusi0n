@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/glitch_effect.gd" id="1_glitch"]
+
+[node name="GlitchEffect" type="CanvasLayer"]
+script = ExtResource("1_glitch")

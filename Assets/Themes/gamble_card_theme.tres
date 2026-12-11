@@ -1,0 +1,19 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://cw1e4ltrgr2cb"]
+
+[resource]
+content_margin_left = 124.0
+content_margin_top = 180.0
+content_margin_right = 124.0
+content_margin_bottom = 180.0
+bg_color = Color(0, 0.6, 0.95686275, 1)
+border_width_left = 100
+border_width_top = 164
+border_width_right = 100
+border_width_bottom = 164
+border_color = Color(0.58431375, 0.5137255, 0.8, 1)
+border_blend = true
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+corner_detail = 4

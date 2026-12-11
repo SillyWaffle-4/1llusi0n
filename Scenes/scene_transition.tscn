@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://fir1442iriy0"]
+
+[ext_resource type="Script" uid="uid://dw2gr44xgmgj8" path="res://Scripts/scene_transition.gd" id="1_transition"]
+
+[node name="SceneTransition" type="CanvasLayer" unique_id=590565237]
+script = ExtResource("1_transition")
+
+[node name="Overlay" type="Control" parent="." unique_id=1122078605]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dimmer" type="ColorRect" parent="Overlay" unique_id=290340074]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.035, 0.09, 0)
+
+[node name="Scanline" type="ColorRect" parent="Overlay" unique_id=1855264580]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.18, 0.93, 1, 1)
+
+[node name="GlitchBandA" type="ColorRect" parent="Overlay" unique_id=197109892]
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.1, 0.88, 1, 1)
+
+[node name="GlitchBandB" type="ColorRect" parent="Overlay" unique_id=1912913241]
+layout_mode = 0
+offset_right = 340.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.94, 0.22, 0.82, 1)
+
+[node name="Status" type="Label" parent="Overlay" unique_id=986198967]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 570.0
+offset_bottom = 625.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.42, 0.94, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "Loading..."
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://bpndb4ap00x0i"]
+
+[ext_resource type="Script" uid="uid://dbxhtm6glq7p4" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://bxbn8qr1c232s" path="res://Assets/Animations/stickman_walking_0000_Layer-12.png" id="2_3smsa"]
+[ext_resource type="Texture2D" uid="uid://e01we0c5xum8" path="res://Assets/Animations/stickman_falling.png" id="3_7dp3o"]
+[ext_resource type="Texture2D" uid="uid://cwqljokurf3y2" path="res://Assets/Animations/stickman_walking_0001_Layer-11.png" id="3_8erm5"]
+[ext_resource type="Texture2D" uid="uid://b1vni3tjeajfr" path="res://Assets/Animations/stickman_walking_0002_Layer-10.png" id="4_f1ek2"]
+[ext_resource type="Texture2D" uid="uid://bynk73m4n5tlf" path="res://Assets/Animations/stickman_jumping2_0000_Layer-2.png" id="4_h4iuc"]
+[ext_resource type="Texture2D" uid="uid://p5rbnnb4uhbw" path="res://Assets/Animations/stickman_jumping2_0001_Layer-1.png" id="5_fd4e3"]
+[ext_resource type="Texture2D" uid="uid://cmbcbe84n0vy3" path="res://Assets/Animations/stickman_walking_0003_Layer-9.png" id="5_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://cpnyub43k4vuk" path="res://Assets/Animations/stickman_walking_0004_Layer-8.png" id="6_gymyn"]
+[ext_resource type="Texture2D" uid="uid://ddvohwcncaqa2" path="res://Assets/Animations/stickman_walking_0005_Layer-7.png" id="7_pu2lt"]
+[ext_resource type="Texture2D" uid="uid://cnghw8n01y8e5" path="res://Assets/Animations/wallcling_frames_0000_Layer-2.png" id="8_f1ek2"]
+[ext_resource type="Texture2D" uid="uid://yxxbfqajhrmw" path="res://Assets/Animations/wallcling_frames_0001_Layer-1.png" id="9_tx1dd"]
+[ext_resource type="Script" uid="uid://cwv431r7m8gl" path="res://Scripts/animated_sprite_2d.gd" id="10_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://84uu3sdmpm03" path="res://Assets/Art/key.png" id="11_held_key"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ukyrk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_pu2lt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_7dp3o")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": ExtResource("4_h4iuc")
+}, {
+"duration": 20.0,
+"texture": ExtResource("5_fd4e3")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_pu2lt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gymyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tx1dd")
+}, {
+"duration": 1.1,
+"texture": ExtResource("4_f1ek2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8erm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3smsa")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_f1ek2")
+}],
+"loop": 1,
+"name": &"wall_cling",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_tx1dd")
+}],
+"loop": 1,
+"name": &"wall_jump",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f60y1"]
+height = 46.0
+
+[sub_resource type="Gradient" id="Gradient_v0iea"]
+colors = PackedColorArray(0.6138087, 1, 0.5835636, 1, 0, 1, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_pu2lt"]
+offsets = PackedFloat32Array(0, 0.06626506, 0.18674698, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.4814815, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gymyn"]
+gradient = SubResource("Gradient_pu2lt")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+repeat = 1
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2102634538]
+script = ExtResource("1_v0iea")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=160320854]
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_ukyrk")
+animation = &"fall"
+script = ExtResource("10_tx1dd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1000771871]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_f60y1")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1049646998]
+emitting = false
+amount = 100
+lifetime = 1.75
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(1, 1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+color_initial_ramp = SubResource("Gradient_v0iea")
+
+[node name="Nearsight" type="TextureRect" parent="." unique_id=1785439118]
+visible = false
+offset_left = -1256.0
+offset_top = -1278.0
+offset_right = 1257.0
+offset_bottom = 1235.0
+texture = SubResource("GradientTexture2D_gymyn")
+
+[node name="HeldKey" type="Sprite2D" parent="." unique_id=1308295640]
+visible = false
+position = Vector2(0, -42)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("11_held_key")

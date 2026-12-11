@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://dlgwnrrigvr7j"]
+
+[ext_resource type="Script" uid="uid://dd3fqoxve6k8a" path="res://Scripts/menu.gd" id="1_1rerr"]
+[ext_resource type="Texture2D" uid="uid://bh8in2xsjf463" path="res://Assets/Art/menuscreen.png" id="2_g8i7c"]
+[ext_resource type="FontFile" uid="uid://dy7knc6augpri" path="res://Assets/Fonts/MartiusItalic-PVA4E.ttf" id="2_rfqti"]
+[ext_resource type="StyleBox" uid="uid://ctbs5udmwlx58" path="res://Assets/Themes/menu_button.tres" id="2_xhh6f"]
+[ext_resource type="Texture2D" uid="uid://bgd08l6ulk6cc" path="res://Assets/Animations/Jambling Machine/jamblingmachine_menupage_anim_0000_500-ms.png" id="4_rfqti"]
+[ext_resource type="Texture2D" uid="uid://d3oxt0p08nrk0" path="res://Assets/Animations/Jambling Machine/jamblingmachine_menupage_anim_0001_100-ms.png" id="5_g8i7c"]
+[ext_resource type="Texture2D" uid="uid://br0j2g1ykmpfw" path="res://Assets/Animations/Jambling Machine/jamblingmachine_menupage_anim_0002_100-ms.png" id="6_23t3j"]
+[ext_resource type="Texture2D" uid="uid://vutvy35hkbjm" path="res://Assets/Animations/Jambling Machine/jamblingmachine_menupage_anim_0003_100-ms.png" id="7_8ph6h"]
+[ext_resource type="Texture2D" uid="uid://bfv0lytx4mcqn" path="res://Assets/Animations/Jambling Machine/jamblingmachine_menupage_anim_0004_100-ms.png" id="8_5ti5v"]
+[ext_resource type="Texture2D" uid="uid://boywwqt00xmk4" path="res://Assets/Animations/Jambling Machine/jamblingmachine_menupage_anim_0005_100-ms.png" id="9_1by5w"]
+[ext_resource type="Texture2D" uid="uid://cj55jferjaare" path="res://Assets/Animations/Jambling Machine/jamblingmachine_menupage_anim_0006_100-ms.png" id="10_kmwmt"]
+[ext_resource type="Texture2D" uid="uid://cry47h0jb5lx0" path="res://Assets/Animations/Jambling Machine/jamblingmachine_menupage_anim_0007_100-ms.png" id="11_rc6uw"]
+[ext_resource type="FontFile" uid="uid://dhvt3guiqxtht" path="res://Assets/Fonts/Martius-LV9L4.ttf" id="13_23t3j"]
+[ext_resource type="PackedScene" uid="uid://b61uwchtgudqp" path="res://Scenes/music_handler.tscn" id="14_8ph6h"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hvv40"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_rc6uw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kmwmt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1by5w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_5ti5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8ph6h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_23t3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g8i7c")
+}, {
+"duration": 15.0,
+"texture": ExtResource("4_rfqti")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Menu" type="Control" unique_id=280310479]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1rerr")
+
+[node name="Thumbnail" type="Sprite2D" parent="." unique_id=1636444703]
+position = Vector2(575.7359, 328.57074)
+scale = Vector2(0.6568584, 0.65685844)
+texture = ExtResource("2_g8i7c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1156588914]
+position = Vector2(1004.0001, 489.00003)
+scale = Vector2(0.9080882, 0.9080882)
+sprite_frames = SubResource("SpriteFrames_hvv40")
+frame_progress = 0.935112
+
+[node name="Button" type="Button" parent="." unique_id=20131216]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 405.0
+offset_right = 579.0
+offset_bottom = 558.0
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("2_rfqti")
+theme_override_font_sizes/font_size = 108
+theme_override_styles/normal = ExtResource("2_xhh6f")
+theme_override_styles/pressed = ExtResource("2_xhh6f")
+theme_override_styles/hover = ExtResource("2_xhh6f")
+text = "-> PlAY <-"
+
+[node name="Label" type="Label" parent="." unique_id=557058363]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -440.0
+offset_top = 66.0
+offset_right = 448.0
+offset_bottom = 296.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("13_23t3j")
+theme_override_font_sizes/font_size = 300
+text = "1LLUSI0N"
+horizontal_alignment = 1
+
+[node name="SplashText" type="Label" parent="." unique_id=636699982]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -331.0
+offset_top = 328.99997
+offset_right = 669.0
+offset_bottom = 394.99997
+grow_horizontal = 2
+rotation = -0.055434655
+theme_override_colors/font_color = Color(1, 0.87, 0.52, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_rfqti")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicHandler" parent="." unique_id=589883341 instance=ExtResource("14_8ph6h")]
+position = Vector2(65, 76)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

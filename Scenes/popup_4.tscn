@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dd2jokb4p6r85"]
+
+[ext_resource type="Texture2D" uid="uid://dctp5ckogxoyx" path="res://Assets/Art/Popups/popup_3.png" id="1_sbruw"]
+[ext_resource type="Script" uid="uid://b2vch27y8jyly" path="res://Scripts/popup_1.gd" id="2_1y4hl"]
+
+[node name="Popup4" type="TextureRect" unique_id=1808942508]
+mouse_filter = 2
+offset_left = -17.99997
+offset_top = 90.99997
+offset_right = 382.00003
+offset_bottom = 490.99997
+scale = Vector2(1.7633841, 1.7633841)
+texture = ExtResource("1_sbruw")
+script = ExtResource("2_1y4hl")
+
+[node name="Button" type="Button" parent="." unique_id=1685695836]
+layout_mode = 0
+offset_left = 58.41043
+offset_top = 129.86394
+offset_right = 108.41043
+offset_bottom = 179.86395
+scale = Vector2(0.47569007, 0.46192715)
+
+[node name="YesNoButton" type="Button" parent="." unique_id=829069854]
+layout_mode = 0
+offset_left = 195.0794
+offset_top = 219.46442
+offset_right = 245.0794
+offset_bottom = 269.46442
+scale = Vector2(-2.5387015, 0.42714533)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="YesNoButton" to="." method="_on_yes_no_button_pressed"]

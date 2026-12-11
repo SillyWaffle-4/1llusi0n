@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://do13apyowe7fq"]
+
+[ext_resource type="Script" path="res://Scripts/popout_spike.gd" id="1_p0yyu"]
+[ext_resource type="Texture2D" uid="uid://dsdvceffkkwda" path="res://Assets/Art/spike.png" id="2_7d7cy"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_7d7cy"]
+points = PackedVector2Array(-10, 0, 10, 0, 0, -20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7d7cy"]
+size = Vector2(64, 64)
+
+[node name="PopoutSpike" type="Area2D" unique_id=1509039596]
+script = ExtResource("1_p0yyu")
+
+[node name="Timer" type="Timer" parent="." unique_id=252202092]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=490209652]
+scale = Vector2(0.5373456, 0.5373456)
+shape = SubResource("ConvexPolygonShape2D_7d7cy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1054347189]
+position = Vector2(1, -7)
+scale = Vector2(0.071198285, 0.071198285)
+texture = ExtResource("2_7d7cy")
+
+[node name="PopArea" type="Area2D" parent="." unique_id=954265029]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PopArea" unique_id=1460939355]
+position = Vector2(0, -42)
+shape = SubResource("RectangleShape2D_7d7cy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="PopArea" to="." method="_on_pop_area_body_entered"]

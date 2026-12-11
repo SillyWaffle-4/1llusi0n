@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bktmu6s0xapcv"]
+
+[ext_resource type="Script" uid="uid://qn1blb2ds42t" path="res://Scripts/canvas_layer.gd" id="1_5oaki"]
+[ext_resource type="Texture2D" uid="uid://dn2h84uy8le22" path="res://Assets/Art/jumpscare_1.png" id="2_p1mel"]
+[ext_resource type="Texture2D" uid="uid://dj0eqmtx3re7d" path="res://Assets/Art/jumpscare_2.png" id="3_u5uhc"]
+[ext_resource type="Texture2D" uid="uid://3q3v7ifpxtjd" path="res://Assets/Art/jumpscare_3.png" id="4_u5uhc"]
+[ext_resource type="PackedScene" uid="uid://bfc2n7ddu6acl" path="res://Scenes/popup_1.tscn" id="5_o6y36"]
+[ext_resource type="PackedScene" uid="uid://dies1vrjcoef4" path="res://Scenes/popup_2.tscn" id="6_shopd"]
+[ext_resource type="PackedScene" uid="uid://clcold1e0nyvs" path="res://Scenes/popup_3.tscn" id="7_3h87t"]
+[ext_resource type="PackedScene" uid="uid://dd2jokb4p6r85" path="res://Scenes/popup_4.tscn" id="8_rfa7q"]
+[ext_resource type="PackedScene" uid="uid://7hfojljv8vfd" path="res://Scenes/popup_5.tscn" id="9_ykgyh"]
+[ext_resource type="AudioStream" uid="uid://bxhv8vf7cw2t6" path="res://Assets/Music/dragon-studio-pop-402324.mp3" id="10_awx85"]
+[ext_resource type="AudioStream" uid="uid://8snqlj7l861j" path="res://Assets/Music/freesound_community-jump-scare-sound-2-82831.mp3" id="13_b5k1c"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1584178029]
+script = ExtResource("1_5oaki")
+
+[node name="Label" type="Label" parent="." unique_id=1133922832]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.0
+offset_top = 33.0
+offset_right = 74.0
+offset_bottom = 92.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.78431374, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 64
+text = "11:00"
+
+[node name="Timer2" type="Timer" parent="." unique_id=1042212915]
+wait_time = 0.873
+one_shot = true
+
+[node name="Jumpscare1" type="TextureRect" parent="." unique_id=795550865]
+visible = false
+self_modulate = Color(1, 1, 1, 0.8235294)
+offset_left = 241.0
+offset_top = 1.0
+offset_right = 700.0554
+offset_bottom = 460.05545
+scale = Vector2(1.3919888, 1.3919888)
+texture = ExtResource("2_p1mel")
+
+[node name="Jumpscare2" type="TextureRect" parent="." unique_id=808749746]
+visible = false
+self_modulate = Color(1, 1, 1, 0.8235294)
+offset_left = 283.0
+offset_top = -45.0
+offset_right = 717.62994
+offset_bottom = 498.2874
+scale = Vector2(1.3919888, 1.3919888)
+texture = ExtResource("3_u5uhc")
+
+[node name="Jumpscare3" type="TextureRect" parent="." unique_id=1886652206]
+visible = false
+self_modulate = Color(1, 1, 1, 0.8235294)
+offset_left = 236.0
+offset_top = 8.0
+offset_right = 736.0
+offset_bottom = 508.0
+scale = Vector2(1.3919888, 1.3919888)
+texture = ExtResource("4_u5uhc")
+
+[node name="Popup1" parent="." unique_id=1808942508 instance=ExtResource("5_o6y36")]
+visible = false
+offset_left = -32.999992
+offset_top = -82.0
+offset_right = 367.0
+offset_bottom = 318.0
+
+[node name="Popup2" parent="." unique_id=1517280736 instance=ExtResource("6_shopd")]
+visible = false
+offset_left = -11.999985
+offset_top = -73.0
+offset_right = 388.0
+offset_bottom = 327.0
+
+[node name="Popup3" parent="." unique_id=1574067341 instance=ExtResource("7_3h87t")]
+visible = false
+offset_left = -20.999939
+offset_top = -111.99999
+offset_right = 379.00006
+offset_bottom = 288.0
+
+[node name="Popup4" parent="." unique_id=2121337502 instance=ExtResource("8_rfa7q")]
+visible = false
+offset_left = -91.99988
+offset_top = -220.99994
+offset_right = 308.00012
+offset_bottom = 179.00006
+
+[node name="Popup5" parent="." unique_id=334649917 instance=ExtResource("9_ykgyh")]
+visible = false
+offset_left = -94.99994
+offset_top = -228.99997
+offset_right = 305.00006
+offset_bottom = 171.00003
+
+[node name="PopupSpawnTimer" type="Timer" parent="." unique_id=2006845023]
+wait_time = 3.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=986772220]
+stream = ExtResource("10_awx85")
+pitch_scale = 3.0
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1580026032]
+stream = ExtResource("13_b5k1c")
+
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="PopupSpawnTimer" to="." method="_on_popup_spawn_timer_timeout"]
